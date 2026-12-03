@@ -1,0 +1,761 @@
+version = 4.2
+
+//
+// Saved by sw version: 2026.3
+//
+
+model "TestePLL" {
+    configuration {
+        hil_device = "VHIL+"
+        hil_configuration_id = 1
+        simulation_method = exact
+        simulation_time_step = auto
+        fine_auto_sim_step = False
+        simulation_discret_scaling = 1.0
+        dsp_timer_periods = 100e-6, 50e-3
+        ss_calc_method = "systematic elimination"
+        enb_pole_shift = True
+        enb_gds_oversampling = True
+        show_modes = False
+        device_ao_limit_enable = False
+        reset_analog_outputs_on_sim_stop = True
+        reset_analog_outputs_on_sim_stop_mode = Offset values
+        reset_digital_outputs_on_sim_stop = True
+        vhil_adio_loopback = False
+        dma_enable = False
+        cpl_stb = False
+        enb_dep_sw_detect = False
+        code_section = "internal memory"
+        data_section = "internal memory"
+        sys_sp_rate_1 = 0.0001
+        sys_sp_rate_2 = 0.05
+        sys_real_type_precision = "default"
+        user_real_type_precision = "default"
+        sys_cpu_optimization = "high"
+        user_cpu_optimization = "high"
+        user_cpu_part_option = "default"
+        matrix_based_reduction = True
+        cpl_dynamics_analysis = False
+        export_ss_to_pickle = False
+        ground_scope_core = False
+        dss_num_tol = 1e-15
+        cce_platform = "generic"
+        cce_use_relative_names = False
+        cce_type_mapping_real = "double"
+        cce_type_mapping_uint = "unsigned int"
+        cce_type_mapping_int = "int"
+        cce_platform = "generic"
+        cce_use_relative_names = False
+        cce_type_mapping_real = "double"
+        cce_type_mapping_uint = "unsigned int"
+        cce_type_mapping_int = "int"
+        cce_term_var_location = "local"
+        cce_directory = ""
+        cce_custom_type_int = ""
+        cce_custom_type_uint = ""
+        cce_custom_type_real = ""
+        tunable_params = "component defined"
+        sp_compiler_type = "C compiler"
+        sig_stim = "off"
+        export_resource_list = ""
+        export_dependency_list = ""
+        excluded_resource_list = ""
+        excluded_component_from_locking_list = ""
+        export_out_file = ""
+        export_lock_top_level = True
+        export_encrypt_library = True
+        export_encrypt_resources = True
+        solver_type = "DAE"
+        integration_method = "BDF"
+        max_sim_step = 1e-5
+        simulation_time = 0.1
+        abs_tol = 1e-3
+        rel_tol = 1e-3
+        init_sim_step = 1e-6
+        r_on_sw = 1e-3
+        v_on_diode = 0.1
+        data_sampling_rate = 0
+        feedthrough_validation_error_level = error
+    }
+
+    component Subsystem Root {
+        component "core/abc to dq" "abc to dq1" {
+        }
+        [
+            position = 8212, 8260
+        ]
+
+        component "core/Sum" Sum2 {
+            signs = "3"
+        }
+        [
+            position = 8688, 8220
+        ]
+
+        component "core/Constant" Constant2 {
+            value = "60*6.283185307"
+        }
+        [
+            position = 8596, 8124
+        ]
+
+        component "core/Voltage Source" Vs2 {
+            execution_rate = "0.0001"
+            init_frequency = "60"
+            init_rms_value = "400"
+            init_source_nature = "Sine"
+        }
+        [
+            position = 7920, 7812
+        ]
+
+        component "core/Ground" gnd1 {
+        }
+        [
+            position = 8028, 7908
+            rotation = left
+        ]
+
+        component "core/Voltage Source" Vs3 {
+            execution_rate = "0.0001"
+            init_frequency = "60"
+            init_phase = "240"
+            init_rms_value = "400"
+            init_source_nature = "Sine"
+        }
+        [
+            position = 7924, 7908
+        ]
+
+        component "core/Voltage Source" Vs4 {
+            execution_rate = "0.0001"
+            init_frequency = "60"
+            init_phase = "120"
+            init_rms_value = "400"
+            init_source_nature = "Sine"
+        }
+        [
+            position = 7920, 8004
+        ]
+
+        component "core/Voltage Measurement" Va {
+            execution_rate = "0.0001"
+            sig_output = "True"
+        }
+        [
+            position = 7552, 8080
+            rotation = right
+        ]
+
+        component "core/Voltage Measurement" Vb {
+            execution_rate = "0.0001"
+            sig_output = "True"
+        }
+        [
+            position = 7604, 8164
+            rotation = right
+        ]
+
+        component "core/Voltage Measurement" Vc {
+            execution_rate = "0.0001"
+            sig_output = "True"
+        }
+        [
+            position = 7664, 8240
+            rotation = right
+        ]
+
+        component "core/Ground" gnd2 {
+        }
+        [
+            position = 7596, 8364
+        ]
+
+        component "core/Scope" Scope1 {
+            selected_signals = "[\'Va\', \'Vc\', \'Vb\', \'Vq\', \'Vd\', \'estimatedFrequency\', \'Theta\']"
+            signals_data = "{\"plot_settings\": {\"layout\": \"Vertical\", \"background_color\": \"white\", \"legend_visible\": true, \"signals_tooltips_enabled\": true}, \"signals\": {\"Va\": {\"viewports\": [1], \"type\": \"analog\", \"color\": {\"1\": \"#FF0000\"}, \"display\": {\"1\": \"solid\"}, \"is_manual\": {\"1\": false}}, \"Vc\": {\"viewports\": [1], \"type\": \"analog\", \"color\": {\"1\": \"#00CC00\"}, \"display\": {\"1\": \"solid\"}, \"is_manual\": {\"1\": false}}, \"Vb\": {\"viewports\": [1], \"type\": \"analog\", \"color\": {\"1\": \"#0099FF\"}, \"display\": {\"1\": \"solid\"}, \"is_manual\": {\"1\": false}}, \"Vq\": {\"viewports\": [2], \"type\": \"analog\", \"color\": {\"2\": \"#FF0000\"}, \"display\": {\"2\": \"solid\"}, \"is_manual\": {\"2\": false}}, \"Vd\": {\"viewports\": [2], \"type\": \"analog\", \"color\": {\"2\": \"#00CC00\"}, \"display\": {\"2\": \"solid\"}, \"is_manual\": {\"2\": false}}, \"estimatedFrequency\": {\"viewports\": [3], \"type\": \"analog\", \"color\": {\"3\": \"#FF0000\"}, \"display\": {\"3\": \"solid\"}, \"is_manual\": {\"3\": false}}, \"Theta\": {\"viewports\": [1], \"type\": \"analog\", \"color\": {\"1\": \"#FFCC00\"}, \"display\": {\"1\": \"solid\"}, \"is_manual\": {\"1\": false}}}, \"viewports\": {\"1\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"2\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"3\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"4\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"5\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"6\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}}}"
+            user_range_data = "{\"1\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"2\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"3\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"4\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"5\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"6\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}}"
+        }
+        [
+            position = 8212, 7908
+        ]
+
+        component "core/Gain" Gain1 {
+            gain = "1/6.283185307"
+        }
+        [
+            position = 8804, 8144
+        ]
+
+        component "core/Probe" estimatedFrequency {
+        }
+        [
+            position = 8892, 8144
+        ]
+
+        component "core/Integrator" Integrator2 {
+        }
+        [
+            position = 8580, 8260
+        ]
+
+        component "core/Gain" Gain2 {
+            gain = "5"
+        }
+        [
+            position = 8504, 8260
+        ]
+
+        component "core/Gain" Gain3 {
+            gain = "4"
+        }
+        [
+            position = 8544, 8180
+        ]
+
+        component "core/Rate Transition" "Rate Transition1" {
+        }
+        [
+            position = 8392, 8260
+        ]
+
+        component "core/Integrator Rollover" "Integrator Rollover1" {
+        }
+        [
+            position = 8824, 8220
+        ]
+
+        component "core/Unit Delay" "Unit Delay1" {
+        }
+        [
+            position = 8556, 8404
+            rotation = down
+        ]
+
+        component "core/Probe" Vd {
+        }
+        [
+            position = 7892, 8336
+        ]
+
+        component "core/Probe" Vq {
+        }
+        [
+            position = 7892, 8396
+        ]
+
+        component "core/Probe" Theta {
+        }
+        [
+            position = 7892, 8460
+        ]
+
+        component "core/abc to dq" "abc to dq2" {
+        }
+        [
+            position = 8212, 8516
+        ]
+
+        component "core/Probe" Id {
+        }
+        [
+            position = 8324, 8444
+        ]
+
+        component "core/Probe" Iq {
+        }
+        [
+            position = 8320, 8600
+        ]
+
+        tag From1 {
+            value = "Vag"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8052, 8196
+            size = 60, 20
+        ]
+
+        tag From2 {
+            value = "Vbg"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8052, 8252
+            size = 60, 20
+        ]
+
+        tag From3 {
+            value = "Vcg"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8052, 8304
+            size = 60, 20
+        ]
+
+        tag Goto1 {
+            value = "Vag"
+            scope = local
+            kind = sp
+            direction = in
+        }
+        [
+            position = 7756, 8080
+            size = 60, 20
+        ]
+
+        tag Goto2 {
+            value = "Vbg"
+            scope = local
+            kind = sp
+            direction = in
+        }
+        [
+            position = 7756, 8164
+            size = 60, 20
+        ]
+
+        tag Goto3 {
+            value = "Vcg"
+            scope = local
+            kind = sp
+            direction = in
+        }
+        [
+            position = 7760, 8240
+            size = 60, 20
+        ]
+
+        tag Goto4 {
+            value = "Vq"
+            scope = local
+            kind = sp
+            direction = in
+        }
+        [
+            position = 8324, 8312
+            size = 60, 20
+        ]
+
+        tag Goto5 {
+            value = "Theta"
+            scope = local
+            kind = sp
+            direction = in
+        }
+        [
+            position = 8324, 8364
+            size = 60, 20
+        ]
+
+        tag Goto6 {
+            value = "Vd"
+            scope = local
+            kind = sp
+            direction = in
+        }
+        [
+            position = 8324, 8196
+            size = 60, 20
+        ]
+
+        tag From4 {
+            value = "Vd"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 7760, 8336
+            size = 60, 20
+        ]
+
+        tag From5 {
+            value = "Vq"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 7760, 8396
+            size = 60, 20
+        ]
+
+        tag From6 {
+            value = "Theta"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 7760, 8460
+            size = 60, 20
+        ]
+
+        tag From7 {
+            value = "Theta"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8052, 8612
+            size = 60, 20
+        ]
+
+        tag Goto7 {
+            value = "Id"
+            scope = local
+            kind = sp
+            direction = in
+        }
+        [
+            position = 8320, 8492
+            size = 60, 20
+        ]
+
+        tag Goto8 {
+            value = "Iq"
+            scope = local
+            kind = sp
+            direction = in
+        }
+        [
+            position = 8320, 8544
+            size = 60, 20
+        ]
+
+        tag From8 {
+            value = "Vag"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8052, 8452
+            size = 60, 20
+        ]
+
+        tag From9 {
+            value = "Vbg"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8052, 8508
+            size = 60, 20
+        ]
+
+        tag From10 {
+            value = "Vcg"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8052, 8560
+            size = 60, 20
+        ]
+
+        junction Junction1 pe
+        [
+            position = 7996, 7908
+        ]
+
+        junction Junction5 pe
+        [
+            position = 7608, 8340
+        ]
+
+        junction Junction6 pe
+        [
+            position = 7596, 8340
+        ]
+
+        junction Junction13 sp
+        [
+            position = 8460, 8260
+        ]
+
+        junction Junction15 sp
+        [
+            position = 8748, 8220
+        ]
+
+        junction Junction17 sp
+        [
+            position = 8272, 8260
+        ]
+
+        junction Junction18 sp
+        [
+            position = 8272, 8404
+        ]
+
+        junction Junction19 sp
+        [
+            position = 8256, 8492
+        ]
+
+        junction Junction20 sp
+        [
+            position = 8264, 8544
+        ]
+
+        connect Constant2.out Sum2.in as Connection58
+        connect Vs2.n_node Junction1 as Connection20
+        connect Junction1 gnd1.node as Connection21
+        connect Vs3.n_node Junction1 as Connection22
+        connect Vs4.n_node Junction1 as Connection23
+        connect Vc.n_node Junction5 as Connection34
+        connect Vb.n_node Junction5 as Connection36
+        connect Junction5 Junction6 as Connection37
+        connect Junction6 gnd2.node as Connection38
+        connect Va.n_node Junction6 as Connection39
+        connect Va.out Goto1 as Connection40
+        connect Vb.out Goto2 as Connection41
+        connect Vc.out Goto3 as Connection42
+        connect Va.p_node Vs2.p_node as Connection7375
+        [
+            breakpoints = 7552, 7808
+        ]
+        connect Vs4.p_node Vc.p_node as Connection7377
+        [
+            breakpoints = 7664, 8008
+        ]
+        connect Vb.p_node Vs3.p_node as Connection7376
+        [
+            breakpoints = 7604, 7912
+        ]
+        connect estimatedFrequency.in Gain1.out as Connection7412
+        connect Integrator2.in Gain2.out as Connection7417
+        connect Gain3.out Sum2.in1 as Connection7418
+        [
+            breakpoints = 8624, 8184; 8624, 8220
+        ]
+        connect Sum2.in2 Integrator2.out as Connection7419
+        [
+            breakpoints = 8624, 8236; 8624, 8260
+        ]
+        connect Gain3.in Junction13 as Connection7427
+        connect Junction13 Gain2.in as Connection7428
+        [
+            breakpoints = 8460, 8228
+        ]
+        connect "Rate Transition1.out" Junction13 as Connection7434
+        connect Sum2.out Junction15 as Connection7437
+        connect Junction15 Gain1.in as Connection7438
+        [
+            breakpoints = 8748, 8220
+        ]
+        connect "Integrator Rollover1.input" Junction15 as Connection7439
+        connect From2 "abc to dq1.vb" as Connection7451
+        connect "abc to dq1.va" From1 as Connection7452
+        [
+            breakpoints = 8128, 8236; 8128, 8228
+        ]
+        connect From3 "abc to dq1.vc" as Connection7453
+        [
+            breakpoints = 8132, 8304; 8132, 8268
+        ]
+        connect "abc to dq1.q_axis" Junction17 as Connection7456
+        connect Junction17 "Rate Transition1.in" as Connection7457
+        connect Goto4 Junction17 as Connection7458
+        [
+            breakpoints = 8272, 8312
+        ]
+        connect Goto6 "abc to dq1.d_axis" as Connection7463
+        [
+            breakpoints = 8272, 8208; 8272, 8236
+        ]
+        connect Vd.in From4 as Connection7468
+        connect Vq.in From5 as Connection7469
+        connect From6 Theta.in as Connection7470
+        connect "abc to dq1.wt" Junction18 as Connection7476
+        [
+            breakpoints = 8160, 8284; 8160, 8404
+        ]
+        connect Junction18 "Unit Delay1.out" as Connection7477
+        connect Goto5 Junction18 as Connection7478
+        [
+            breakpoints = 8272, 8372
+        ]
+        connect "Unit Delay1.in" "Integrator Rollover1.out" as Connection7479
+        [
+            breakpoints = 8900, 8360
+        ]
+        connect From7 "abc to dq2.wt" as Connection7480
+        [
+            breakpoints = 8156, 8588; 8156, 8540
+        ]
+        connect From10 "abc to dq2.vc" as Connection7483
+        [
+            breakpoints = 8136, 8524
+        ]
+        connect From9 "abc to dq2.vb" as Connection7484
+        connect From8 "abc to dq2.va" as Connection7485
+        [
+            breakpoints = 8136, 8452; 8136, 8492
+        ]
+        connect "abc to dq2.d_axis" Junction19 as Connection7486
+        connect Junction19 Goto7 as Connection7487
+        connect Id.in Junction19 as Connection7488
+        connect Goto8 Junction20 as Connection7489
+        connect Junction20 "abc to dq2.q_axis" as Connection7490
+        [
+            breakpoints = 8264, 8544; 8264, 8516
+        ]
+        connect Iq.in Junction20 as Connection7491
+        [
+            breakpoints = 8264, 8592; 8264, 8544
+        ]
+    }
+
+    default {
+        "core/Constant" {
+            value = "1"
+            signal_type = "real"
+            execution_rate = "100e-6"
+            _tunable = "False"
+        }
+
+        "core/Gain" {
+            gain = "1"
+            multiplication = "Element-wise(K.*u)"
+            force_tml = "True"
+            _tunable = "False"
+            execution_rate = "inherit"
+        }
+
+        "core/Integrator" {
+            show_reset = "none"
+            reset_type = "asynchronous"
+            show_init_condition = "internal"
+            init_value = "0"
+            limit_output = "False"
+            limit_upper = "inf"
+            limit_lower = "-inf"
+            show_state = "False"
+            state_port_type = "inherit"
+            tml_file = "gen_accumulator_integrator"
+            mode = "integrator"
+            execution_rate = "inherit"
+        }
+
+        "core/Integrator Rollover" {
+            initial_integrator_output = "0"
+            roll_over_value = "6.283185307"
+            execution_rate = "inherit"
+        }
+
+        "core/Probe" {
+            signal_access = "inherit"
+            addr = "0"
+            override_signal_name = "False"
+            signal_name = ""
+            signal_type = "generic"
+            streaming_en = "False"
+            streaming_er_idx = "0"
+            execution_rate = "inherit"
+        }
+
+        "core/Scope" {
+            signals_data = "{}"
+            selected_signals = "[]"
+            user_range_data = "{}"
+        }
+
+        "core/Sum" {
+            signs = "2"
+            execution_rate = "inherit"
+        }
+
+        "core/Unit Delay" {
+            init_value = "0"
+            signal_out_type = "inherit"
+            execution_rate = "inherit"
+        }
+
+        "core/Voltage Source" {
+            sig_input = "False"
+            type = "signal generator"
+            param_set = "1phase"
+            parent_label = ""
+            dtsm_switch_name = ""
+            addr = "0"
+            spc_nb = "0"
+            execution_rate = "100e-6"
+            cpd_visible = "True"
+            enable_snb = "False"
+            snb_type = "R2"
+            R2 = "0.0"
+            L1 = "0.1"
+            override_signal_name = "False"
+            signal_name = ""
+            init_source_nature = "Constant"
+            init_const_value = "0.0"
+            init_rms_value = "0.0"
+            init_frequency = "50.0"
+            init_phase = "0.0"
+        }
+
+        "core/Rate Transition" {
+            init_value = "0.0"
+            execution_rate = "100e-6"
+            _supported_platforms = "[\'generic\']"
+        }
+
+        "core/Voltage Measurement" {
+            signal_access = "inherit"
+            bw_limit = "False"
+            frequency = "10e3"
+            comparator_enable = "False"
+            operator = "greater"
+            threshold = "0"
+            cmp_abs_value = "False"
+            feed_forward = "false"
+            sig_output = "False"
+            sig_output_filt_and_full_bw = "False"
+            execution_rate = "100e-6"
+            addr = "0"
+            nd_msr_estimation = "false"
+            dev_cpl_msr = "false"
+            host_device = "0"
+            output_to_device = "0"
+            dev_cpl_index = "0"
+            dev_cpl_var_nb = "0"
+            visible = "True"
+            override_signal_name = "False"
+            signal_name = ""
+        }
+
+        "core/abc to dq" {
+            power_form = "variant - Clarke\'s original"
+            alignment = "-pi/2"
+            disable_filter = "True"
+            initial_filter_output = "0"
+            wn_LPFdq = "1000"
+            execution_rate = "inherit"
+            _tunable = "False"
+        }
+    }
+
+    CODE model_init
+        # Numpy module is imported as 'np'
+        # Scipy module is imported as 'sp'
+        # The Schematic API is imported as 'mdl'
+        # To get the model file path, use 'mdl.get_model_file_path()'
+        # To print information to the console, use info()
+        
+        Ts = 1e-5
+    ENDCODE
+}
