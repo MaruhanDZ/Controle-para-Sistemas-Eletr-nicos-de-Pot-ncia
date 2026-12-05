@@ -1,190 +1,195 @@
+// Parametros do sistema
+double Ts = 1.0e-5; // tempo de execução
+double L = 10.0e-3; // indutancia
+double R = 0.01;    // resistencia
+double C = 2.8e-3; // capacitancia
+double iNom = 80;  // Corrente nominal (para normalização do erro)
+double vdcNom = 400;   // Tensão nominal (para normalização do erro)
 
-#include <math.h>
+// Definições
+double PI = 3.141592653589793;
+double Idc = 25;    // corrente que chega ao capacitor
 
-/* =====================================================
-   PARAMETROS
-   ===================================================== */
 
-#define TS      1.0e-5
-#define PI      3.14159265358979323846
-#define SQRT3   1.7320508075688772
-#define NP      2
+// pesos
+double wId = 1.0;
+double wIq = 1.0;
+double wVdc = 100.0;
 
-#define F_GRID  60.0
 
-/* SUBSTITUIR pelos parametros reais do circuito */
-#define LF      10e-3
-#define RF      0.01
-#define CDC     2.0e-3
+// Estados possiveis dos transistores S1, S2 e S3
+const int sw[8][3] = {
+    {0, 0, 0}, // s0
+    {1, 0, 0}, // s1
+    {1, 1, 0}, // s2
+    {0, 1, 0}, // s3
+    {0, 1, 1}, // s4
+    {0, 0, 1}, // s5
+    {1, 0, 1}, // s6
+    {1, 1, 1}  // s7
+};
 
-/* Corrente da fonte Is1 do barramento CC */
-#define IS1     0.0
+// Parametros do modelo
+double iconstant1 = (1.0 - R*Ts/L);
+double iconstant2 = Ts/L;
 
-/* Pesos da funcao custo */
-#define WD      1.0
-#define WQ      1.0
-#define WV      2.0
-#define WSW     0.001
+// Corrente medida em abc
+double correnteMedida[3][1] = {
+    {Ia},
+    {Ib},
+    {Ic}
+};
 
-/* =====================================================
-   MPC
-   Entradas:
-   Vdc, Vd, Vq, Id, Iq, refVdc, refId, refIq, Theta
+// Matrizes do modelo
+double ModeloCorrente[3][3] = {
+    {iconstant1, 0, 0},
+    {0, iconstant1, 0},
+    {0, 0, iconstant1}
+};
 
-   Saidas:
-   S[0] = S1
-   S[1] = S2
-   S[2] = S3
-   S[3] = S4
-   S[4] = S5
-   S[5] = S6
-   ===================================================== */
+double ModeloTensao[3][3] = {
+    {iconstant2, 0, 0},
+    {0, iconstant2, 0},
+    {0, 0, iconstant2}
+};
 
-void MPC_Controller(
-    double Vdc,
-    double Vd,
-    double Vq,
-    double Id,
-    double Iq,
-    double refVdc,
-    double refId,
-    double refIq,
-    double Theta,
-    double S[6])
-{
-    static int previous = 0;
+// Matriz de constantes
+double matrizConstantes[3][3] = {
+    { 2.0/3.0, -1.0/3.0, -1.0/3.0},
+    {-1.0/3.0,  2.0/3.0, -1.0/3.0},
+    {-1.0/3.0, -1.0/3.0,  2.0/3.0}
+};
 
-    double Jmin = 1.0e30;
-    int best = 0;
-
-    const double omega = 2.0*PI*F_GRID;
-
-    /* Normalizacao dos erros */
-    const double Ibase = 50.0;
-    const double Vbase = 400.0;
-
-    /* ================================================
-       AVALIACAO DAS 64 SEQUENCIAS
-       ================================================ */
-
-    for (int u1 = 0; u1 < 8; u1++)
+// Matriz de transformacao abc -> dq
+// matriz alinhada em -pi/2
+double MtransformacaoDQ[2][3] = {
     {
-        for (int u2 = 0; u2 < 8; u2++)
-        {
-            double id = Id;
-            double iq = Iq;
-            double vdc = Vdc;
+        cos(Theta - PI/2.0),
+        cos(Theta - 2.0*PI/3.0 - PI/2.0),
+        cos(Theta - 4.0*PI/3.0 - PI/2.0)
+    },
+    {
+        sin(Theta - PI/2.0),
+        sin(Theta - 2.0*PI/3.0 - PI/2.0),
+        sin(Theta - 4.0*PI/3.0 - PI/2.0)
+    }
+};
 
-            double J = 0.0;
+// Variaveis auxiliares
 
-            int sequence[2] = {u1, u2};
-            int old = previous;
 
-            /* ========================================
-               HORIZONTE DE PREDICAO NP = 2
-               ======================================== */
+double stateMatrix1[3][1];
+double tensaoPredita[3][1];
+double resposta[3][1];
+double respostaDQ[2][1];
 
-            for (int k = 0; k < NP; k++)
-            {
-                int vector = sequence[k];
+double correnteModelo[3][1];
+double tensaoModelo[3][1];
 
-                /* Estados dos bracos */
-                int Sa = (vector >> 2) & 1;
-                int Sb = (vector >> 1) & 1;
-                int Sc = vector & 1;
 
-                /* Tensao do inversor em alpha-beta */
-                double Valpha = (2.0/3.0)*vdc*
-                    (Sa - 0.5*Sb - 0.5*Sc);
+int best = 0;
+double g = 0;
 
-                double Vbeta = (vdc/SQRT3)*(Sb-Sc);
+double g_min = 1.0e30;
+// Percorre os 8 estados possiveis
+for (int i = 0; i < 8; i++) {
 
-                /* Angulo previsto */
-                double theta = Theta + omega*TS*(k+1);
+    // Matriz dos estados (3x1)
+    for (int j = 0; j < 3; j++) {
+        stateMatrix1[j][0] = (double)sw[i][j];
+    }
 
-                /* Tensao do inversor em dq */
-                double Vdinv =
-                    Valpha*cos(theta) + Vbeta*sin(theta);
+    // Tensao predita:
+    // tensaoPredita = vdc * matrizConstantes * stateMatrix1
+    for (int j = 0; j < 3; j++) {
 
-                double Vqinv =
-                    -Valpha*sin(theta) + Vbeta*cos(theta);
+        tensaoPredita[j][0] = 0.0;
 
-                /* ====================================
-                   MODELO DISCRETO DO FILTRO RL
-                   ==================================== */
+        for (int k = 0; k < 3; k++) {
+            tensaoPredita[j][0] +=
+                matrizConstantes[j][k] * stateMatrix1[k][0];
+        }
 
-                double did =
-                    (Vdinv - Vd - RF*id)/LF + omega*iq;
+        tensaoPredita[j][0] *= Vdc;
+    }
 
-                double diq =
-                    (Vqinv - Vq - RF*iq)/LF - omega*id;
+    // Modelo da corrente:
+    // correnteModelo = ModeloCorrente * correnteMedida
+    for (int j = 0; j < 3; j++) {
 
-                id += TS*did;
-                iq += TS*diq;
+        correnteModelo[j][0] = 0.0;
 
-                /* ====================================
-                   MODELO DO BARRAMENTO CC
-                   ==================================== */
-
-                double Pgrid = 1.5*(Vd*id + Vq*iq);
-
-                double dvdc = (IS1 - Pgrid/vdc)/CDC;
-
-                vdc += TS*dvdc;
-
-                if (vdc < 50.0)
-                    vdc = 50.0;
-
-                /* ====================================
-                   FUNCAO CUSTO
-                   ==================================== */
-
-                double ed = (refId-id)/Ibase;
-                double eq = (refIq-iq)/Ibase;
-                double ev = (refVdc-vdc)/Vbase;
-
-                J += WD*ed*ed
-                   + WQ*eq*eq
-                   + WV*ev*ev;
-
-                /* Penalizacao de chaveamento */
-                int changes = 0;
-
-                for (int b = 0; b < 3; b++)
-                {
-                    int x = (vector >> b) & 1;
-                    int y = (old >> b) & 1;
-
-                    if (x != y)
-                        changes++;
-                }
-
-                J += WSW*changes;
-
-                old = vector;
-            }
-
-            /* Melhor sequencia */
-            if (J < Jmin)
-            {
-                Jmin = J;
-                best = u1;
-            }
+        for (int k = 0; k < 3; k++) {
+            correnteModelo[j][0] +=
+                ModeloCorrente[j][k] * correnteMedida[k][0];
         }
     }
 
-    /* ================================================
-       APLICACAO DO PRIMEIRO VETOR
-       ================================================ */
+    // Modelo da tensao:
+    // tensaoModelo = ModeloTensao * tensaoPredita
+    for (int j = 0; j < 3; j++) {
 
-    S[0] = (best >> 2) & 1;  // S1
-    S[1] = !S[0];            // S2
+        tensaoModelo[j][0] = 0.0;
 
-    S[2] = (best >> 1) & 1;  // S3
-    S[3] = !S[2];            // S4
+        for (int k = 0; k < 3; k++) {
+            tensaoModelo[j][0] +=
+                ModeloTensao[j][k] * tensaoPredita[k][0];
+        }
+    }
 
-    S[4] = best & 1;         // S5
-    S[5] = !S[4];            // S6
+    // Resposta predita em abc:
+    // resposta = correnteModelo + tensaoModelo
+    for (int j = 0; j < 3; j++) {
+        resposta[j][0] =
+            correnteModelo[j][0] + tensaoModelo[j][0];
+    }
 
-    previous = best;
+    // Transformacao abc -> dq:
+    // respostaDQ = MtransformacaoDQ * resposta
+
+    for (int j = 0; j < 2; j++) {
+
+        respostaDQ[j][0] = 0.0;
+
+        for (int k = 0; k < 3; k++) {
+            respostaDQ[j][0] +=
+                MtransformacaoDQ[j][k] * resposta[k][0];
+        }
+    }
+
+    // Neste ponto:
+    double IdPred = (2.0 / 3.0) * respostaDQ[0][0];
+    double IqPred = (2.0 / 3.0) * respostaDQ[1][0];
+    
+    double PoutPred = (3.0/2.0) * (IdPred * Vd + IqPred * Vq);
+    PoutPred = sqrt(PoutPred * PoutPred);
+    double Pin = Vdc*Idc;
+    Pin = sqrt(Pin * Pin);
+    double VdcPred = sqrt(Vdc*Vdc + 2.0 * (Ts/C) * (Pin - PoutPred));
+    
+    // Erros normalizados
+    double eId = (refId - IdPred) / iNom;
+    double eIq = (refIq - IqPred) / iNom;
+    double eVdc = (refVdc - VdcPred) / vdcNom;
+    
+    // Funcao de custo quadratica
+    g = wId * eId * eId
+      + wIq * eIq * eIq
+      + wVdc * eVdc * eVdc;
+    
+    // Seleciona o melhor estado
+    if (g < g_min) {
+        g_min = g;
+        best = i;
+        vdcPred = VdcPred;
+    }
+
+    // A funcao de custo do MPC sera implementada aqui.
 }
+// Estados de chaveamento selecionados
+s1 = sw[best][0];
+s2 = 1 - s1 ;
+s3 = sw[best][1];
+s4 = 1 - s3;
+s5 = sw[best][2] ;
+s6 = 1 - s5;

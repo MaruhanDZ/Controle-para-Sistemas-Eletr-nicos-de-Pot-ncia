@@ -85,7 +85,7 @@ model "Modelo_Projeto" {
             resistance = "0.01"
         }
         [
-            position = 8172, 8176
+            position = 8224, 8036
         ]
 
         component "core/Current Measurement" Ia {
@@ -93,7 +93,7 @@ model "Modelo_Projeto" {
             sig_output = "True"
         }
         [
-            position = 8352, 8080
+            position = 8404, 7940
         ]
 
         component "core/Current Measurement" Ib {
@@ -101,7 +101,7 @@ model "Modelo_Projeto" {
             sig_output = "True"
         }
         [
-            position = 8424, 8176
+            position = 8476, 8036
         ]
 
         component "core/Current Measurement" Ic {
@@ -109,7 +109,7 @@ model "Modelo_Projeto" {
             sig_output = "True"
         }
         [
-            position = 8488, 8272
+            position = 8540, 8132
         ]
 
         component "core/Voltage Source" Vs2 {
@@ -119,13 +119,13 @@ model "Modelo_Projeto" {
             init_source_nature = "Sine"
         }
         [
-            position = 9088, 8080
+            position = 9140, 7940
         ]
 
         component "core/Ground" gnd1 {
         }
         [
-            position = 9196, 8176
+            position = 9248, 8036
             rotation = left
         ]
 
@@ -137,7 +137,7 @@ model "Modelo_Projeto" {
             init_source_nature = "Sine"
         }
         [
-            position = 9092, 8176
+            position = 9144, 8036
         ]
 
         component "core/Voltage Source" Vs4 {
@@ -148,7 +148,7 @@ model "Modelo_Projeto" {
             init_source_nature = "Sine"
         }
         [
-            position = 9088, 8272
+            position = 9140, 8132
         ]
 
         component "core/Voltage Measurement" Va {
@@ -156,7 +156,7 @@ model "Modelo_Projeto" {
             sig_output = "True"
         }
         [
-            position = 8720, 8348
+            position = 8772, 8208
             rotation = right
         ]
 
@@ -165,7 +165,7 @@ model "Modelo_Projeto" {
             sig_output = "True"
         }
         [
-            position = 8772, 8432
+            position = 8824, 8292
             rotation = right
         ]
 
@@ -174,21 +174,21 @@ model "Modelo_Projeto" {
             sig_output = "True"
         }
         [
-            position = 8832, 8508
+            position = 8884, 8368
             rotation = right
         ]
 
         component "core/Ground" gnd2 {
         }
         [
-            position = 8764, 8632
+            position = 8816, 8492
         ]
 
         component "core/Capacitor" C1 {
             capacitance = "2.8e-3"
         }
         [
-            position = 7072, 8188
+            position = 7124, 8048
             rotation = right
         ]
 
@@ -197,7 +197,7 @@ model "Modelo_Projeto" {
             sig_output = "True"
         }
         [
-            position = 7160, 8188
+            position = 7212, 8048
             rotation = right
         ]
 
@@ -207,7 +207,7 @@ model "Modelo_Projeto" {
             resistance = "0.01"
         }
         [
-            position = 7628, 8016
+            position = 7680, 7876
         ]
 
         component "core/IGBT" IGBT2 {
@@ -216,7 +216,7 @@ model "Modelo_Projeto" {
             resistance = "0.01"
         }
         [
-            position = 7632, 8372
+            position = 7684, 8232
         ]
 
         component "core/IGBT" IGBT3 {
@@ -225,7 +225,7 @@ model "Modelo_Projeto" {
             resistance = "0.01"
         }
         [
-            position = 7776, 8012
+            position = 7828, 7872
         ]
 
         component "core/IGBT" IGBT4 {
@@ -234,7 +234,7 @@ model "Modelo_Projeto" {
             resistance = "0.01"
         }
         [
-            position = 7776, 8376
+            position = 7828, 8236
         ]
 
         component "core/IGBT" IGBT5 {
@@ -243,7 +243,7 @@ model "Modelo_Projeto" {
             resistance = "0.01"
         }
         [
-            position = 7920, 8020
+            position = 7972, 7880
         ]
 
         component "core/IGBT" IGBT6 {
@@ -252,121 +252,372 @@ model "Modelo_Projeto" {
             resistance = "0.01"
         }
         [
-            position = 7924, 8384
+            position = 7976, 8244
         ]
 
         component "core/Current Source" Is1 {
             execution_rate = "0.0001"
-            init_const_value = "25"
+            init_const_value = "15"
         }
         [
-            position = 6920, 8200
+            position = 6968, 8060
             rotation = right
         ]
 
         component "core/abc to dq" "abc to dq1" {
         }
         [
-            position = 7924, 8928
+            position = 6712, 8804
         ]
 
         component "core/Sum" Sum2 {
             signs = "3"
         }
         [
-            position = 8400, 8888
+            position = 7188, 8764
         ]
 
         component "core/Constant" Constant2 {
-            value = "60*6.283185307"
+            value = "59.5*6.283185307"
         }
         [
-            position = 8308, 8792
+            position = 7096, 8668
         ]
 
         component "core/Gain" Gain1 {
             gain = "1/6.283185307"
         }
         [
-            position = 8516, 8812
+            position = 7304, 8688
         ]
 
         component "core/Probe" estimatedFrequency {
         }
         [
-            position = 8604, 8812
+            position = 7392, 8688
         ]
 
         component "core/Integrator" Integrator2 {
         }
         [
-            position = 8292, 8928
+            position = 7072, 8804
         ]
 
         component "core/Gain" Gain2 {
             gain = "5"
         }
         [
-            position = 8216, 8928
+            position = 6996, 8804
         ]
 
         component "core/Gain" Gain3 {
             gain = "4"
         }
         [
-            position = 8256, 8848
+            position = 7044, 8724
         ]
 
         component "core/Rate Transition" "Rate Transition1" {
         }
         [
-            position = 8104, 8928
+            position = 6888, 8804
         ]
 
         component "core/Integrator Rollover" "Integrator Rollover1" {
         }
         [
-            position = 8536, 8888
+            position = 7324, 8764
         ]
 
         component "core/Unit Delay" "Unit Delay1" {
         }
         [
-            position = 8268, 9072
+            position = 7056, 8948
             rotation = down
         ]
 
         component "core/abc to dq" "abc to dq2" {
         }
         [
-            position = 7924, 9204
+            position = 6716, 9076
+        ]
+
+        component "core/Scope" PLL {
+            selected_signals = "[\'Va\', \'Theta\', \'Vd\', \'Vq\', \'Id\', \'Iq\', \'estimatedFrequency\']"
+            signals_data = "{\"plot_settings\": {\"layout\": \"Vertical\", \"background_color\": \"white\", \"legend_visible\": true, \"signals_tooltips_enabled\": true}, \"signals\": {\"Va\": {\"viewports\": [1], \"type\": \"analog\", \"color\": {\"1\": \"#FF0000\"}, \"display\": {\"1\": \"solid\"}, \"is_manual\": {\"1\": false}}, \"Theta\": {\"viewports\": [1], \"type\": \"analog\", \"color\": {\"1\": \"#00CC00\"}, \"display\": {\"1\": \"solid\"}, \"is_manual\": {\"1\": false}}, \"Vd\": {\"viewports\": [2], \"type\": \"analog\", \"color\": {\"2\": \"#FF0000\"}, \"display\": {\"2\": \"solid\"}, \"is_manual\": {\"2\": false}}, \"Vq\": {\"viewports\": [2], \"type\": \"analog\", \"color\": {\"2\": \"#00CC00\"}, \"display\": {\"2\": \"solid\"}, \"is_manual\": {\"2\": false}}, \"Id\": {\"viewports\": [3], \"type\": \"analog\", \"color\": {\"3\": \"#FF0000\"}, \"display\": {\"3\": \"solid\"}, \"is_manual\": {\"3\": false}}, \"Iq\": {\"viewports\": [3], \"type\": \"analog\", \"color\": {\"3\": \"#00CC00\"}, \"display\": {\"3\": \"solid\"}, \"is_manual\": {\"3\": false}}, \"estimatedFrequency\": {\"viewports\": [4], \"type\": \"analog\", \"color\": {\"4\": \"#FF0000\"}, \"display\": {\"4\": \"solid\"}, \"is_manual\": {\"4\": false}}}, \"viewports\": {\"1\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"2\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"3\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"4\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"5\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"6\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}}}"
+            user_range_data = "{\"1\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"2\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"3\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"4\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"5\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"6\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}}"
+        }
+        [
+            position = 7288, 9128
+        ]
+
+        component "core/Probe" Theta {
+        }
+        [
+            position = 7148, 9032
+        ]
+
+        component "core/Probe" Vd {
+        }
+        [
+            position = 7148, 9092
+        ]
+
+        component "core/Probe" Vq {
+        }
+        [
+            position = 7148, 9152
         ]
 
         component "core/Probe" Id {
         }
         [
-            position = 8036, 9132
+            position = 7148, 9216
         ]
 
         component "core/Probe" Iq {
         }
         [
-            position = 8032, 9288
+            position = 7148, 9276
         ]
 
         component "core/C function" "C function1" {
             arb_defs = "/*Begin code section*/
 
 /*End code section*/"
+            execution_rate = "1e-5"
             init_fnc = "/*Begin code section*/
 
 /*End code section*/"
-            input_terminals = "real Vdc;inherit Vd;inherit Vq;inherit Id;inherit Iq;inherit refVdc;inherit refId;inherit refIq;"
-            input_terminals_dimensions = "inherit;inherit;inherit;inherit;inherit;inherit;inherit;inherit"
-            input_terminals_feedthrough = "True;True;True;True;True;True;True;True"
-            input_terminals_show_labels = "True;True;True;True;True;True;True;True"
+            input_terminals = "inherit Vdc;inherit Vd;inherit Vq;inherit refVdc;inherit refId;inherit refIq;inherit Theta;inherit Ia;inherit Ib;inherit Ic;inherit Idc;"
+            input_terminals_dimensions = "inherit;inherit;inherit;inherit;inherit;inherit;inherit;inherit;inherit;inherit;inherit"
+            input_terminals_feedthrough = "True;True;True;True;True;True;True;True;True;True;True"
+            input_terminals_show_labels = "True;True;True;True;True;True;True;True;True;True;True"
             output_fnc = "/*Begin code section*/
+// Parametros do sistema
+double Ts = 1e-5;
+double L = 10e-3;
+double R = 0.01;
+double C = 2.8e-3;
 
+double iNom = 80.0;
+double vdcNom = 400.0;
+double Idc = 25.0;
+
+double PI = 3.141592653589793;
+double W = 376.9911184307752;
+
+// Pesos da funcao custo
+double wId = 1.0;
+double wIq = 1.0;
+double wVdc = 100.0;
+
+// Estados de chaveamento
+const int sw[8][3] = {
+    {0,0,0},
+    {1,0,0},
+    {1,1,0},
+    {0,1,0},
+    {0,1,1},
+    {0,0,1},
+    {1,0,1},
+    {1,1,1}
+};
+
+// Entradas do controlador
+// Ia, Ib, Ic, Vdc, Theta, Vd, Vq
+// refId, refIq, refVdc
+
+// Matrizes do modelo
+double A[3][3] = {
+    {1-R*Ts/L, 0, 0},
+    {0, 1-R*Ts/L, 0},
+    {0, 0, 1-R*Ts/L}
+};
+
+double B[3][3] = {
+    {Ts/L, 0, 0},
+    {0, Ts/L, 0},
+    {0, 0, Ts/L}
+};
+
+// Matriz de transformacao das chaves
+double M[3][3] = {
+    { 2.0/3.0, -1.0/3.0, -1.0/3.0},
+    {-1.0/3.0,  2.0/3.0, -1.0/3.0},
+    {-1.0/3.0, -1.0/3.0,  2.0/3.0}
+};
+
+// Vetores e matrizes auxiliares
+double iabc[3][1];
+double S[3][1];
+double vabc[3][1];
+
+double i1[3][1];
+double i2[3][1];
+
+double temp1[3][1];
+double temp2[3][1];
+
+double Mpark[2][3];
+double iDQ[2][1];
+
+double melhorCusto = 1e30;
+int melhorEstado = 0;
+
+double Vdc1, Vdc2;
+double Pout1, Pout2;
+double radicando;
+
+double IdPred, IqPred;
+double custo;
+
+double theta2;
+double fase[3] = {0.0, 2.0*PI/3.0, 4.0*PI/3.0};
+
+int i, j, k;
+
+// Correntes medidas
+iabc[0][0] = Ia;
+iabc[1][0] = Ib;
+iabc[2][0] = Ic;
+
+// Angulo no instante k+2
+theta2 = Theta + 2.0*W*Ts;
+
+// Matriz de transformacao abc -> dq
+for (i = 0; i < 3; i++) {
+    Mpark[0][i] = sin(theta2 - fase[i]);
+    Mpark[1][i] = cos(theta2 - fase[i]);
+}
+
+// Avaliacao dos oito estados
+for (k = 0; k < 8; k++) {
+
+    // Vetor de chaveamento
+    S[0][0] = sw[k][0];
+    S[1][0] = sw[k][1];
+    S[2][0] = sw[k][2];
+
+    // Tensao do inversor em abc
+    // vabc = Vdc * M * S
+    for (i = 0; i < 3; i++) {
+        vabc[i][0] = 0.0;
+
+        for (j = 0; j < 3; j++) {
+            vabc[i][0] += M[i][j] * S[j][0];
+        }
+
+        vabc[i][0] *= Vdc;
+    }
+
+    // Predicao da corrente em k+1
+    // i1 = A*iabc + B*vabc
+    for (i = 0; i < 3; i++) {
+        temp1[i][0] = 0.0;
+        temp2[i][0] = 0.0;
+
+        for (j = 0; j < 3; j++) {
+            temp1[i][0] += A[i][j] * iabc[j][0];
+            temp2[i][0] += B[i][j] * vabc[j][0];
+        }
+
+        i1[i][0] = temp1[i][0] + temp2[i][0];
+    }
+
+    // Potencia de saida em k+1
+    Pout1 = 0.0;
+
+    for (i = 0; i < 3; i++) {
+        Pout1 += vabc[i][0] * i1[i][0];
+    }
+
+    // Predicao da tensao do barramento CC em k+1
+    radicando = Vdc*Vdc +
+        (2.0*Ts/C)*(Vdc*Idc - Pout1);
+
+    if (radicando < 0.0) radicando = 0.0;
+
+    Vdc1 = sqrt(radicando);
+
+    // Atualiza a tensao do inversor para k+2
+    for (i = 0; i < 3; i++) {
+        vabc[i][0] = 0.0;
+
+        for (j = 0; j < 3; j++) {
+            vabc[i][0] += M[i][j] * S[j][0];
+        }
+
+        vabc[i][0] *= Vdc1;
+    }
+
+    // Predicao da corrente em k+2
+    // i2 = A*i1 + B*vabc
+    for (i = 0; i < 3; i++) {
+        temp1[i][0] = 0.0;
+        temp2[i][0] = 0.0;
+
+        for (j = 0; j < 3; j++) {
+            temp1[i][0] += A[i][j] * i1[j][0];
+            temp2[i][0] += B[i][j] * vabc[j][0];
+        }
+
+        i2[i][0] = temp1[i][0] + temp2[i][0];
+    }
+
+    // Potencia de saida em k+2
+    Pout2 = 0.0;
+
+    for (i = 0; i < 3; i++) {
+        Pout2 += vabc[i][0] * i2[i][0];
+    }
+
+    // Predicao da tensao do barramento CC em k+2
+    radicando = Vdc1*Vdc1 +
+        (2.0*Ts/C)*(Vdc1*Idc - Pout2);
+
+    if (radicando < 0.0) radicando = 0.0;
+
+    Vdc2 = sqrt(radicando);
+
+    // Transformacao abc -> dq somente em k+2
+    // iDQ = (2/3) * Mpark * i2
+    iDQ[0][0] = 0.0;
+    iDQ[1][0] = 0.0;
+
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 3; j++) {
+            iDQ[i][0] += Mpark[i][j] * i2[j][0];
+        }
+
+        iDQ[i][0] *= 2.0/3.0;
+    }
+
+    IdPred = iDQ[0][0];
+    IqPred = iDQ[1][0];
+
+    // Funcao custo normalizada
+    custo =
+        wId * pow((refId - IdPred)/iNom, 2.0) +
+        wIq * pow((refIq - IqPred)/iNom, 2.0) +
+        wVdc * pow((refVdc - Vdc2)/vdcNom, 2.0);
+
+    // Seleciona o melhor estado
+    if (custo < melhorCusto) {
+        melhorCusto = custo;
+        melhorEstado = k;
+    }
+}
+
+// Saidas de chaveamento
+s1 = sw[melhorEstado][0];
+s2 = 1 - s1;
+
+s3 = sw[melhorEstado][1];
+s4 = 1 - s3;
+
+s5 = sw[melhorEstado][2];
+s6 = 1 - s5;
 /*End code section*/"
             output_terminals = "real s1;inherit s2;inherit s3;inherit s4;inherit s5;inherit s6;"
             output_terminals_dimensions = "inherit;inherit;inherit;inherit;inherit;inherit"
@@ -377,8 +628,8 @@ model "Modelo_Projeto" {
 /*End code section*/"
         }
         [
-            position = 8548, 9280
-            size = 272, 184
+            position = 9396, 9032
+            size = 272, 224
         ]
 
         component "core/Limit" Limit7 {
@@ -386,28 +637,28 @@ model "Modelo_Projeto" {
             upper_limit = "[1]"
         }
         [
-            position = 8988, 9112
+            position = 9640, 8864
         ]
 
-        component "core/Rate Transition" "Rate Transition20" {
+        component "core/Rate Transition" "Rate Transition35" {
             execution_rate = "1e-06"
         }
         [
-            position = 9116, 9112
+            position = 9768, 8864
         ]
 
-        component "core/Rate Transition" "Rate Transition21" {
+        component "core/Rate Transition" "Rate Transition36" {
             execution_rate = "1e-06"
         }
         [
-            position = 9116, 9180
+            position = 9768, 8932
         ]
 
-        component "core/Rate Transition" "Rate Transition22" {
+        component "core/Rate Transition" "Rate Transition37" {
             execution_rate = "1e-06"
         }
         [
-            position = 9116, 9248
+            position = 9768, 9000
         ]
 
         component "core/Limit" Limit8 {
@@ -415,7 +666,7 @@ model "Modelo_Projeto" {
             upper_limit = "[1]"
         }
         [
-            position = 8988, 9180
+            position = 9640, 8932
         ]
 
         component "core/Limit" Limit9 {
@@ -423,7 +674,7 @@ model "Modelo_Projeto" {
             upper_limit = "[1]"
         }
         [
-            position = 8988, 9248
+            position = 9640, 9000
         ]
 
         component "core/Limit" Limit10 {
@@ -431,28 +682,28 @@ model "Modelo_Projeto" {
             upper_limit = "[1]"
         }
         [
-            position = 8988, 9316
+            position = 9640, 9068
         ]
 
-        component "core/Rate Transition" "Rate Transition23" {
+        component "core/Rate Transition" "Rate Transition38" {
             execution_rate = "1e-06"
         }
         [
-            position = 9116, 9316
+            position = 9768, 9068
         ]
 
-        component "core/Rate Transition" "Rate Transition24" {
+        component "core/Rate Transition" "Rate Transition39" {
             execution_rate = "1e-06"
         }
         [
-            position = 9116, 9384
+            position = 9768, 9136
         ]
 
-        component "core/Rate Transition" "Rate Transition25" {
+        component "core/Rate Transition" "Rate Transition40" {
             execution_rate = "1e-06"
         }
         [
-            position = 9116, 9448
+            position = 9768, 9200
         ]
 
         component "core/Limit" Limit11 {
@@ -460,7 +711,7 @@ model "Modelo_Projeto" {
             upper_limit = "[1]"
         }
         [
-            position = 8988, 9384
+            position = 9640, 9136
         ]
 
         component "core/Limit" Limit12 {
@@ -468,7 +719,273 @@ model "Modelo_Projeto" {
             upper_limit = "[1]"
         }
         [
-            position = 8988, 9448
+            position = 9640, 9200
+        ]
+
+        component "core/Constant" Constant3 {
+            value = "400"
+        }
+        [
+            position = 7984, 8944
+        ]
+
+        component "core/Constant" Constant5 {
+            value = "0"
+        }
+        [
+            position = 7984, 9072
+        ]
+
+        component "core/Product" Product1 {
+        }
+        [
+            position = 6820, 9828
+        ]
+
+        component "core/Product" Product2 {
+        }
+        [
+            position = 6820, 9704
+        ]
+
+        component "core/Scope" Switching {
+            selected_signals = "[\'S1\', \'S2\', \'S3\', \'S4\', \'S5\', \'S6\']"
+            signals_data = "{\"plot_settings\": {\"layout\": \"Vertical\", \"background_color\": \"white\", \"legend_visible\": true, \"signals_tooltips_enabled\": true}, \"signals\": {\"S1\": {\"viewports\": [1], \"type\": \"digital\", \"color\": {\"1\": \"#FF0000\"}, \"display\": {\"1\": \"solid\"}, \"is_manual\": {\"1\": false}}, \"S2\": {\"viewports\": [1], \"type\": \"digital\", \"color\": {\"1\": \"#00CC00\"}, \"display\": {\"1\": \"solid\"}, \"is_manual\": {\"1\": false}}, \"S3\": {\"viewports\": [1], \"type\": \"digital\", \"color\": {\"1\": \"#0099FF\"}, \"display\": {\"1\": \"solid\"}, \"is_manual\": {\"1\": false}}, \"S4\": {\"viewports\": [2], \"type\": \"digital\", \"color\": {\"2\": \"#FF0000\"}, \"display\": {\"2\": \"solid\"}, \"is_manual\": {\"2\": false}}, \"S5\": {\"viewports\": [2], \"type\": \"digital\", \"color\": {\"2\": \"#00CC00\"}, \"display\": {\"2\": \"solid\"}, \"is_manual\": {\"2\": false}}, \"S6\": {\"viewports\": [2], \"type\": \"digital\", \"color\": {\"2\": \"#0099FF\"}, \"display\": {\"2\": \"solid\"}, \"is_manual\": {\"2\": false}}}, \"viewports\": {\"1\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"2\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"3\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"4\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"5\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"6\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}}}"
+            user_range_data = "{\"1\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"2\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"3\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"4\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"5\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"6\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}}"
+        }
+        [
+            position = 10120, 9052
+        ]
+
+        component "core/Sum" Sum3 {
+        }
+        [
+            position = 6932, 9760
+        ]
+
+        component "core/Gain" Gain4 {
+            gain = "3/2"
+        }
+        [
+            position = 7036, 9760
+        ]
+
+        component "core/Product" Product3 {
+        }
+        [
+            position = 6820, 10088
+        ]
+
+        component "core/Product" Product4 {
+        }
+        [
+            position = 6820, 9964
+        ]
+
+        component "core/Sum" Sum4 {
+            signs = "-+"
+        }
+        [
+            position = 6932, 10020
+        ]
+
+        component "core/Gain" Gain5 {
+            gain = "3/2"
+        }
+        [
+            position = 7036, 10020
+        ]
+
+        component "core/Digital Probe" S1 {
+        }
+        [
+            position = 9996, 8904
+        ]
+
+        component "core/Digital Probe" S2 {
+        }
+        [
+            position = 9996, 8972
+        ]
+
+        component "core/Digital Probe" S3 {
+        }
+        [
+            position = 9996, 9040
+        ]
+
+        component "core/Digital Probe" S4 {
+        }
+        [
+            position = 9996, 9108
+        ]
+
+        component "core/Digital Probe" S5 {
+        }
+        [
+            position = 9996, 9176
+        ]
+
+        component "core/Digital Probe" S6 {
+        }
+        [
+            position = 9996, 9248
+        ]
+
+        component "core/Scope" Power {
+            selected_signals = "[\'ActivePower\', \'ReactivePower\']"
+            signals_data = "{\"plot_settings\": {\"layout\": \"Vertical\", \"background_color\": \"white\", \"legend_visible\": true, \"signals_tooltips_enabled\": true}, \"signals\": {\"ActivePower\": {\"viewports\": [1], \"type\": \"analog\", \"color\": {\"1\": \"#FF0000\"}, \"display\": {\"1\": \"solid\"}, \"is_manual\": {\"1\": false}}, \"ReactivePower\": {\"viewports\": [1], \"type\": \"analog\", \"color\": {\"1\": \"#00CC00\"}, \"display\": {\"1\": \"solid\"}, \"is_manual\": {\"1\": false}}}, \"viewports\": {\"1\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"2\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"3\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"4\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"5\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"6\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}}}"
+            user_range_data = "{\"1\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"2\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"3\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"4\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"5\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"6\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}}"
+        }
+        [
+            position = 7236, 9912
+        ]
+
+        component "core/Probe" ActivePower {
+        }
+        [
+            position = 7132, 9812
+        ]
+
+        component "core/Probe" ReactivePower {
+        }
+        [
+            position = 7132, 10080
+        ]
+
+        component "core/Scope" "PV vs Ref" {
+            selected_signals = "[\'Id\', \'Iq\', \'refId\', \'refIq\', \'refVdc\', \'Vdc\']"
+            signals_data = "{\"plot_settings\": {\"layout\": \"Vertical\", \"background_color\": \"white\", \"legend_visible\": true, \"signals_tooltips_enabled\": true}, \"signals\": {\"Id\": {\"viewports\": [1], \"type\": \"analog\", \"color\": {\"1\": \"#FF0000\"}, \"display\": {\"1\": \"solid\"}, \"is_manual\": {\"1\": false}}, \"Iq\": {\"viewports\": [2], \"type\": \"analog\", \"color\": {\"2\": \"#FF0000\"}, \"display\": {\"2\": \"solid\"}, \"is_manual\": {\"2\": false}}, \"refId\": {\"viewports\": [1], \"type\": \"analog\", \"color\": {\"1\": \"#00CC00\"}, \"display\": {\"1\": \"solid\"}, \"is_manual\": {\"1\": false}}, \"refIq\": {\"viewports\": [2], \"type\": \"analog\", \"color\": {\"2\": \"#00CC00\"}, \"display\": {\"2\": \"solid\"}, \"is_manual\": {\"2\": false}}, \"refVdc\": {\"viewports\": [3], \"type\": \"analog\", \"color\": {\"3\": \"#00CC00\"}, \"display\": {\"3\": \"solid\"}, \"is_manual\": {\"3\": false}}, \"Vdc\": {\"viewports\": [3], \"type\": \"analog\", \"color\": {\"3\": \"#FF0000\"}, \"display\": {\"3\": \"solid\"}, \"is_manual\": {\"3\": false}}}, \"viewports\": {\"1\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"2\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"3\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"4\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"5\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"6\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}}}"
+            user_range_data = "{\"1\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"2\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"3\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"4\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"5\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"6\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}}"
+        }
+        [
+            position = 8268, 9052
+        ]
+
+        component "core/Probe" refId {
+        }
+        [
+            position = 8164, 9188
+        ]
+
+        component "core/Probe" refIq {
+        }
+        [
+            position = 7984, 9036
+            rotation = down
+        ]
+
+        component "core/Scope" Scope2 {
+            selected_signals = "[\'Ia\', \'Ib\', \'Ic\', \'Va\', \'Vb\', \'Vc\', \'Id\', \'Iq\', \'refId\', \'refIq\']"
+            signals_data = "{\"plot_settings\": {\"layout\": \"Vertical\", \"background_color\": \"white\", \"legend_visible\": true, \"signals_tooltips_enabled\": true}, \"signals\": {\"Ia\": {\"viewports\": [1, 2], \"type\": \"analog\", \"color\": {\"1\": \"#FF0000\", \"2\": \"#FFCC00\"}, \"display\": {\"1\": \"solid\", \"2\": \"solid\"}, \"is_manual\": {\"1\": false, \"2\": false}}, \"Ib\": {\"viewports\": [1], \"type\": \"analog\", \"color\": {\"1\": \"#0099FF\"}, \"display\": {\"1\": \"solid\"}, \"is_manual\": {\"1\": false}}, \"Ic\": {\"viewports\": [1], \"type\": \"analog\", \"color\": {\"1\": \"#00CC00\"}, \"display\": {\"1\": \"solid\"}, \"is_manual\": {\"1\": false}}, \"Va\": {\"viewports\": [2], \"type\": \"analog\", \"color\": {\"2\": \"#FF0000\"}, \"display\": {\"2\": \"solid\"}, \"is_manual\": {\"2\": false}}, \"Vb\": {\"viewports\": [2], \"type\": \"analog\", \"color\": {\"2\": \"#00CC00\"}, \"display\": {\"2\": \"solid\"}, \"is_manual\": {\"2\": false}}, \"Vc\": {\"viewports\": [2], \"type\": \"analog\", \"color\": {\"2\": \"#0099FF\"}, \"display\": {\"2\": \"solid\"}, \"is_manual\": {\"2\": false}}, \"Id\": {\"viewports\": [3], \"type\": \"analog\", \"color\": {\"3\": \"#FF0000\"}, \"display\": {\"3\": \"solid\"}, \"is_manual\": {\"3\": false}}, \"Iq\": {\"viewports\": [3], \"type\": \"analog\", \"color\": {\"3\": \"#00CC00\"}, \"display\": {\"3\": \"solid\"}, \"is_manual\": {\"3\": false}}, \"refId\": {\"viewports\": [3], \"type\": \"analog\", \"color\": {\"3\": \"#0099FF\"}, \"display\": {\"3\": \"solid\"}, \"is_manual\": {\"3\": false}}, \"refIq\": {\"viewports\": [3], \"type\": \"analog\", \"color\": {\"3\": \"#FFCC00\"}, \"display\": {\"3\": \"solid\"}, \"is_manual\": {\"3\": false}}}, \"viewports\": {\"1\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"2\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"3\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"4\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"5\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}, \"6\": {\"log_scale_x\": false, \"log_scale_y\": false, \"y_axis_db\": false}}}"
+            user_range_data = "{\"1\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"2\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"3\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"4\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"5\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}, \"6\": {\"user_x_range_mode\": \"Zoom to fit\", \"user_y_range_mode\": \"Zoom to fit\", \"user_x_range\": [0, 1], \"user_y_range\": [0, 1]}}"
+        }
+        [
+            position = 8276, 8352
+        ]
+
+        component "core/Probe" refVdc {
+        }
+        [
+            position = 7984, 8908
+            rotation = down
+        ]
+
+        component "core/Rate Transition" "Rate Transition41" {
+            execution_rate = "1e-5"
+        }
+        [
+            position = 8960, 8732
+        ]
+
+        component "core/Probe" Vdc {
+        }
+        [
+            position = 7384, 8112
+        ]
+
+        component "core/Rate Transition" "Rate Transition42" {
+            execution_rate = "1e-5"
+        }
+        [
+            position = 8960, 8792
+        ]
+
+        component "core/Rate Transition" "Rate Transition43" {
+            execution_rate = "1e-5"
+        }
+        [
+            position = 8960, 8852
+        ]
+
+        component "core/Rate Transition" "Rate Transition44" {
+            execution_rate = "1e-5"
+        }
+        [
+            position = 8960, 8912
+        ]
+
+        component "core/Rate Transition" "Rate Transition46" {
+            execution_rate = "1e-5"
+        }
+        [
+            position = 8960, 8976
+        ]
+
+        component "core/Rate Transition" "Rate Transition47" {
+            execution_rate = "1e-5"
+        }
+        [
+            position = 8960, 9096
+        ]
+
+        component "core/Rate Transition" "Rate Transition48" {
+            execution_rate = "1e-5"
+        }
+        [
+            position = 8960, 9156
+        ]
+
+        component "core/Rate Transition" "Rate Transition49" {
+            execution_rate = "1e-5"
+        }
+        [
+            position = 8960, 9216
+        ]
+
+        component "core/Rate Transition" "Rate Transition50" {
+            execution_rate = "1e-5"
+        }
+        [
+            position = 8960, 9276
+        ]
+
+        component "core/Current Measurement" Is {
+            sig_output = "True"
+        }
+        [
+            position = 7044, 7796
+        ]
+
+        component "core/Rate Transition" "Rate Transition51" {
+            execution_rate = "1e-5"
+        }
+        [
+            position = 8960, 9336
+        ]
+
+        component "core/Gain" Gain6 {
+            gain = "1.5"
+        }
+        [
+            position = 8056, 9164
+        ]
+
+        component "core/Rate Transition" "Rate Transition54" {
+            execution_rate = "1e-5"
+        }
+        [
+            position = 8960, 9036
         ]
 
         tag Goto1 {
@@ -478,7 +995,7 @@ model "Modelo_Projeto" {
             direction = in
         }
         [
-            position = 8924, 8348
+            position = 8976, 8208
             size = 60, 20
         ]
 
@@ -489,7 +1006,7 @@ model "Modelo_Projeto" {
             direction = in
         }
         [
-            position = 8924, 8432
+            position = 8976, 8292
             size = 60, 20
         ]
 
@@ -500,7 +1017,7 @@ model "Modelo_Projeto" {
             direction = in
         }
         [
-            position = 8928, 8508
+            position = 8980, 8368
             size = 60, 20
         ]
 
@@ -511,7 +1028,7 @@ model "Modelo_Projeto" {
             direction = in
         }
         [
-            position = 8432, 8024
+            position = 8484, 7884
             size = 60, 20
         ]
 
@@ -522,7 +1039,7 @@ model "Modelo_Projeto" {
             direction = in
         }
         [
-            position = 8488, 8132
+            position = 8540, 7992
             size = 60, 20
         ]
 
@@ -533,7 +1050,7 @@ model "Modelo_Projeto" {
             direction = in
         }
         [
-            position = 8552, 8240
+            position = 8604, 8100
             size = 60, 20
         ]
 
@@ -544,7 +1061,7 @@ model "Modelo_Projeto" {
             direction = in
         }
         [
-            position = 7244, 8188
+            position = 7384, 8048
             size = 60, 20
         ]
 
@@ -555,18 +1072,18 @@ model "Modelo_Projeto" {
             direction = out
         }
         [
-            position = 7536, 8016
+            position = 7588, 7876
             size = 60, 20
         ]
 
-        tag S5 {
+        tag From {
             value = "S5"
             scope = local
             kind = sp
             direction = out
         }
         [
-            position = 7844, 8020
+            position = 7896, 7880
             size = 60, 20
         ]
 
@@ -577,18 +1094,18 @@ model "Modelo_Projeto" {
             direction = out
         }
         [
-            position = 7696, 8012
+            position = 7748, 7872
             size = 60, 20
         ]
 
-        tag S6 {
+        tag From54 {
             value = "S2"
             scope = local
             kind = sp
             direction = out
         }
         [
-            position = 7536, 8376
+            position = 7588, 8232
             size = 60, 20
         ]
 
@@ -599,7 +1116,7 @@ model "Modelo_Projeto" {
             direction = out
         }
         [
-            position = 7696, 8380
+            position = 7744, 8236
             size = 60, 20
         ]
 
@@ -610,7 +1127,7 @@ model "Modelo_Projeto" {
             direction = out
         }
         [
-            position = 7844, 8380
+            position = 7896, 8240
             size = 60, 20
         ]
 
@@ -621,7 +1138,7 @@ model "Modelo_Projeto" {
             direction = out
         }
         [
-            position = 7764, 8864
+            position = 6552, 8740
             size = 60, 20
         ]
 
@@ -632,7 +1149,7 @@ model "Modelo_Projeto" {
             direction = out
         }
         [
-            position = 7764, 8920
+            position = 6552, 8796
             size = 60, 20
         ]
 
@@ -643,7 +1160,7 @@ model "Modelo_Projeto" {
             direction = out
         }
         [
-            position = 7764, 8972
+            position = 6552, 8848
             size = 60, 20
         ]
 
@@ -654,7 +1171,7 @@ model "Modelo_Projeto" {
             direction = in
         }
         [
-            position = 8036, 8980
+            position = 6824, 8856
             size = 60, 20
         ]
 
@@ -665,7 +1182,7 @@ model "Modelo_Projeto" {
             direction = in
         }
         [
-            position = 8036, 9032
+            position = 6824, 8904
             size = 60, 20
         ]
 
@@ -676,7 +1193,7 @@ model "Modelo_Projeto" {
             direction = in
         }
         [
-            position = 8036, 8864
+            position = 6824, 8740
             size = 60, 20
         ]
 
@@ -687,7 +1204,7 @@ model "Modelo_Projeto" {
             direction = out
         }
         [
-            position = 7764, 9300
+            position = 6552, 9176
             size = 60, 20
         ]
 
@@ -698,7 +1215,7 @@ model "Modelo_Projeto" {
             direction = in
         }
         [
-            position = 8032, 9180
+            position = 6828, 9052
             size = 60, 20
         ]
 
@@ -709,7 +1226,7 @@ model "Modelo_Projeto" {
             direction = in
         }
         [
-            position = 8032, 9232
+            position = 6828, 9100
             size = 60, 20
         ]
 
@@ -720,7 +1237,7 @@ model "Modelo_Projeto" {
             direction = out
         }
         [
-            position = 7764, 9140
+            position = 6552, 9012
             size = 60, 20
         ]
 
@@ -731,7 +1248,7 @@ model "Modelo_Projeto" {
             direction = out
         }
         [
-            position = 7764, 9196
+            position = 6552, 9068
             size = 60, 20
         ]
 
@@ -742,189 +1259,580 @@ model "Modelo_Projeto" {
             direction = out
         }
         [
-            position = 7764, 9248
+            position = 6552, 9124
             size = 60, 20
         ]
 
-        tag Goto26 {
+        tag From38 {
+            value = "Theta"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 7036, 9032
+            size = 60, 20
+        ]
+
+        tag From39 {
+            value = "Vd"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 7036, 9092
+            size = 60, 20
+        ]
+
+        tag From40 {
+            value = "Vq"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 7036, 9152
+            size = 60, 20
+        ]
+
+        tag From41 {
+            value = "Id"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 7036, 9216
+            size = 60, 20
+        ]
+
+        tag From42 {
+            value = "Iq"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 7036, 9276
+            size = 60, 20
+        ]
+
+        tag Goto29 {
             value = "S1"
             scope = local
             kind = sp
             direction = in
         }
         [
-            position = 9256, 9112
+            position = 9908, 8864
             size = 60, 20
         ]
 
-        tag Goto27 {
+        tag Goto30 {
             value = "S2"
             scope = local
             kind = sp
             direction = in
         }
         [
-            position = 9256, 9180
+            position = 9908, 8932
             size = 60, 20
         ]
 
-        tag Goto28 {
+        tag Goto31 {
             value = "S3"
             scope = local
             kind = sp
             direction = in
         }
         [
-            position = 9256, 9248
+            position = 9908, 9000
             size = 60, 20
         ]
 
-        tag Goto29 {
+        tag Goto38 {
             value = "S4"
             scope = local
             kind = sp
             direction = in
         }
         [
-            position = 9256, 9316
+            position = 9908, 9068
             size = 60, 20
         ]
 
-        tag Goto30 {
+        tag Goto39 {
             value = "S5"
             scope = local
             kind = sp
             direction = in
         }
         [
-            position = 9256, 9384
+            position = 9908, 9136
             size = 60, 20
         ]
 
-        tag Goto31 {
+        tag Goto40 {
             value = "S6"
             scope = local
             kind = sp
             direction = in
         }
         [
-            position = 9256, 9448
+            position = 9908, 9200
+            size = 60, 20
+        ]
+
+        tag From36 {
+            value = "Vd"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8840, 8852
+            size = 60, 20
+        ]
+
+        tag From43 {
+            value = "Theta"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8840, 9096
+            size = 60, 20
+        ]
+
+        tag From44 {
+            value = "Vd"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 6712, 9676
+            size = 60, 20
+        ]
+
+        tag From45 {
+            value = "Vq"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 6712, 9800
+            size = 60, 20
+        ]
+
+        tag From46 {
+            value = "Id"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 6712, 9732
+            size = 60, 20
+        ]
+
+        tag From47 {
+            value = "Iq"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 6712, 9856
+            size = 60, 20
+        ]
+
+        tag goto53 {
+            value = "ActivePower"
+            scope = local
+            kind = sp
+            direction = in
+        }
+        [
+            position = 7132, 9760
+            size = 60, 20
+        ]
+
+        tag From48 {
+            value = "Vd"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 6712, 9936
+            size = 60, 20
+        ]
+
+        tag From49 {
+            value = "Vq"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 6712, 10060
+            size = 60, 20
+        ]
+
+        tag From50 {
+            value = "Iq"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 6712, 9992
+            size = 60, 20
+        ]
+
+        tag From51 {
+            value = "Id"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 6712, 10116
+            size = 60, 20
+        ]
+
+        tag goto54 {
+            value = "reactivePower"
+            scope = local
+            kind = sp
+            direction = in
+        }
+        [
+            position = 7132, 10020
+            size = 60, 20
+        ]
+
+        tag From55 {
+            value = "Ia_inv"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8840, 9156
+            size = 60, 20
+        ]
+
+        tag From56 {
+            value = "Ib_inv"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8840, 9216
+            size = 60, 20
+        ]
+
+        tag From57 {
+            value = "Ic_inv"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8844, 9276
+            size = 60, 20
+        ]
+
+        tag From58 {
+            value = "Vq"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8840, 8792
+            size = 60, 20
+        ]
+
+        tag goto55 {
+            value = "refVdc"
+            scope = local
+            kind = sp
+            direction = in
+        }
+        [
+            position = 8164, 8908
+            size = 60, 20
+        ]
+
+        tag goto56 {
+            value = "refId"
+            scope = local
+            kind = sp
+            direction = in
+        }
+        [
+            position = 8164, 9132
+            size = 60, 20
+        ]
+
+        tag goto57 {
+            value = "refIq"
+            scope = local
+            kind = sp
+            direction = in
+        }
+        [
+            position = 8164, 9036
+            size = 60, 20
+        ]
+
+        tag From59 {
+            value = "refVdc"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8840, 8912
+            size = 60, 20
+        ]
+
+        tag From60 {
+            value = "refId"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8840, 8976
+            size = 60, 20
+        ]
+
+        tag From61 {
+            value = "refIq"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8840, 9036
+            size = 60, 20
+        ]
+
+        tag From62 {
+            value = "vdc"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8840, 8732
+            size = 60, 20
+        ]
+
+        tag Goto41 {
+            value = "Is"
+            scope = local
+            kind = sp
+            direction = in
+        }
+        [
+            position = 7120, 7724
+            size = 60, 20
+        ]
+
+        tag From63 {
+            value = "Is"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8844, 9336
+            size = 60, 20
+        ]
+
+        tag From65 {
+            value = "Is"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 7984, 9168
             size = 60, 20
         ]
 
         junction Junction1 pe
         [
-            position = 9164, 8176
+            position = 9216, 8036
         ]
 
         junction Junction5 pe
         [
-            position = 8776, 8608
+            position = 8828, 8468
         ]
 
         junction Junction6 pe
         [
-            position = 8764, 8608
+            position = 8816, 8468
         ]
 
         junction Junction29 pe
         [
-            position = 8720, 8076
+            position = 8772, 7936
         ]
 
         junction Junction30 pe
         [
-            position = 8772, 8180
+            position = 8824, 8040
         ]
 
         junction Junction31 pe
         [
-            position = 8832, 8276
+            position = 8884, 8136
         ]
 
         junction Junction64 pe
         [
-            position = 7808, 7936
+            position = 7860, 7796
         ]
 
         junction Junction67 pe
         [
-            position = 7812, 8452
+            position = 7864, 8312
         ]
 
         junction Junction68 pe
         [
-            position = 7632, 8080
+            position = 7684, 7940
         ]
 
         junction Junction69 pe
         [
-            position = 7776, 8168
+            position = 7828, 8028
         ]
 
         junction Junction70 pe
         [
-            position = 7924, 8272
+            position = 7976, 8132
         ]
 
         junction Junction75 pe
         [
-            position = 7624, 7936
+            position = 7676, 7796
         ]
 
         junction Junction76 pe
         [
-            position = 7632, 8452
+            position = 7684, 8312
         ]
 
         junction Junction79 pe
         [
-            position = 7160, 7936
+            position = 7212, 7796
         ]
 
         junction Junction80 pe
         [
-            position = 7160, 8452
+            position = 7212, 8312
         ]
 
         junction Junction81 pe
         [
-            position = 7060, 7936
+            position = 7112, 7796
         ]
 
         junction Junction82 pe
         [
-            position = 7068, 8452
-        ]
-
-        junction Junction13 sp
-        [
-            position = 8172, 8928
+            position = 7120, 8312
         ]
 
         junction Junction15 sp
         [
-            position = 8460, 8888
+            position = 7248, 8764
         ]
 
-        junction Junction17 sp
+        junction Junction83 sp
         [
-            position = 7984, 8928
+            position = 9856, 8864
         ]
 
-        junction Junction18 sp
+        junction Junction84 sp
         [
-            position = 7984, 9072
+            position = 9856, 8932
         ]
 
-        junction Junction19 sp
+        junction Junction85 sp
         [
-            position = 7968, 9180
+            position = 9856, 9000
         ]
 
-        junction Junction20 sp
+        junction Junction86 sp
         [
-            position = 7976, 9232
+            position = 9856, 9068
+        ]
+
+        junction Junction87 sp
+        [
+            position = 9856, 9136
+        ]
+
+        junction Junction88 sp
+        [
+            position = 9856, 9200
+        ]
+
+        junction Junction89 sp
+        [
+            position = 7080, 9760
+        ]
+
+        junction Junction90 sp
+        [
+            position = 7076, 10020
+        ]
+
+        junction Junction95 sp
+        [
+            position = 6956, 8804
+        ]
+
+        junction Junction96 sp
+        [
+            position = 7292, 8048
+        ]
+
+        junction Junction99 sp
+        [
+            position = 8032, 9036
+        ]
+
+        junction Junction100 sp
+        [
+            position = 8112, 9164
+        ]
+
+        junction Junction101 sp
+        [
+            position = 8040, 8904
+        ]
+
+        junction Junction102 sp
+        [
+            position = 6776, 8952
+        ]
+
+        junction Junction103 sp
+        [
+            position = 6776, 8808
         ]
 
         connect "L Filter.P1_neg" Ia.p_node as Connection10
@@ -948,25 +1856,24 @@ model "Modelo_Projeto" {
         connect Va.p_node Junction29 as Connection7366
         connect Junction29 Ia.n_node as Connection7367
         [
-            breakpoints = 8716, 8080
+            breakpoints = 8768, 7940
         ]
         connect Vs2.p_node Junction29 as Connection7368
         connect Vb.p_node Junction30 as Connection7369
         connect Junction30 Ib.n_node as Connection7370
         [
-            breakpoints = 8776, 8176
+            breakpoints = 8828, 8036
         ]
         connect Vs3.p_node Junction30 as Connection7371
         connect Vc.p_node Junction31 as Connection7372
         connect Junction31 Ic.n_node as Connection7373
         [
-            breakpoints = 8832, 8272
+            breakpoints = 8884, 8132
         ]
         connect Vs4.p_node Junction31 as Connection7374
-        connect VDC.out Goto19 as Connection7572
         connect Junction64 IGBT5.D as Connection7619
         [
-            breakpoints = 7916, 7936
+            breakpoints = 7968, 7796
         ]
         connect IGBT3.D Junction64 as Connection7620
         connect Junction67 IGBT6.S as Connection7632
@@ -978,25 +1885,25 @@ model "Modelo_Projeto" {
         connect Junction69 IGBT4.D as Connection7638
         connect "L Filter.P2_pos" Junction69 as Connection7639
         [
-            breakpoints = 7816, 8172
+            breakpoints = 7868, 8032
         ]
         connect IGBT6.D Junction70 as Connection7640
         connect Junction70 IGBT5.S as Connection7641
         connect "L Filter.P3_pos" Junction70 as Connection7642
         connect From30 IGBT1.ctrl_in as Connection7643
         connect From32 IGBT3.ctrl_in as Connection7644
-        connect S5 IGBT5.ctrl_in as Connection7645
-        connect S6 IGBT2.ctrl_in as Connection7646
+        connect From IGBT5.ctrl_in as Connection7645
+        connect From54 IGBT2.ctrl_in as Connection7646
         connect S7 IGBT4.ctrl_in as Connection7647
         connect S8 IGBT6.ctrl_in as Connection7648
         connect Junction64 Junction75 as Connection7677
         [
-            breakpoints = 7712, 7936
+            breakpoints = 7764, 7796
         ]
         connect Junction75 IGBT1.D as Connection7678
         connect Junction67 Junction76 as Connection7680
         [
-            breakpoints = 7708, 8452
+            breakpoints = 7760, 8312
         ]
         connect Junction76 IGBT2.S as Connection7681
         connect Junction79 Junction75 as Connection7690
@@ -1006,13 +1913,12 @@ model "Modelo_Projeto" {
         connect C1.p_node Junction81 as Connection7699
         connect Junction81 Junction79 as Connection7700
         [
-            breakpoints = 7068, 7936
+            breakpoints = 7120, 7796
         ]
-        connect Is1.p_node Junction81 as Connection7701
         connect Junction80 Junction82 as Connection7702
         connect Junction82 C1.n_node as Connection7703
         [
-            breakpoints = 7072, 8452
+            breakpoints = 7124, 8312
         ]
         connect Is1.n_node Junction82 as Connection7704
         connect Constant2.out Sum2.in as Connection58
@@ -1020,111 +1926,224 @@ model "Modelo_Projeto" {
         connect Integrator2.in Gain2.out as Connection7417
         connect Gain3.out Sum2.in1 as Connection7418
         [
-            breakpoints = 8336, 8852; 8336, 8888
+            breakpoints = 7124, 8728; 7124, 8764
         ]
-        connect Sum2.in2 Integrator2.out as Connection7419
-        [
-            breakpoints = 8336, 8904; 8336, 8928
-        ]
-        connect Gain3.in Junction13 as Connection7427
-        connect Junction13 Gain2.in as Connection7428
-        [
-            breakpoints = 8172, 8896
-        ]
-        connect "Rate Transition1.out" Junction13 as Connection7434
         connect Sum2.out Junction15 as Connection7437
         connect Junction15 Gain1.in as Connection7438
         [
-            breakpoints = 8460, 8888
+            breakpoints = 7252, 8764; 7252, 8692
         ]
         connect "Integrator Rollover1.input" Junction15 as Connection7439
         connect From2 "abc to dq1.vb" as Connection7451
         connect "abc to dq1.va" From1 as Connection7452
         [
-            breakpoints = 7840, 8904; 7840, 8896
+            breakpoints = 6628, 8780; 6628, 8772
         ]
         connect From3 "abc to dq1.vc" as Connection7453
         [
-            breakpoints = 7844, 8972; 7844, 8936
-        ]
-        connect "abc to dq1.q_axis" Junction17 as Connection7456
-        connect Junction17 "Rate Transition1.in" as Connection7457
-        connect Goto23 Junction17 as Connection7458
-        [
-            breakpoints = 7984, 8980
+            breakpoints = 6632, 8848; 6632, 8812
         ]
         connect Goto25 "abc to dq1.d_axis" as Connection7463
         [
-            breakpoints = 7984, 8876; 7984, 8904
-        ]
-        connect "abc to dq1.wt" Junction18 as Connection7476
-        [
-            breakpoints = 7872, 8952; 7872, 9072
-        ]
-        connect Junction18 "Unit Delay1.out" as Connection7477
-        connect Goto24 Junction18 as Connection7478
-        [
-            breakpoints = 7984, 9040
+            breakpoints = 6772, 8752; 6772, 8780
         ]
         connect "Unit Delay1.in" "Integrator Rollover1.out" as Connection7479
         [
-            breakpoints = 8612, 9028
+            breakpoints = 7400, 8904
         ]
         connect From7 "abc to dq2.wt" as Connection7480
         [
-            breakpoints = 7868, 9276; 7868, 9228
+            breakpoints = 6656, 9152; 6656, 9104
         ]
         connect From10 "abc to dq2.vc" as Connection7483
         [
-            breakpoints = 7848, 9212
+            breakpoints = 6636, 9088
         ]
         connect From9 "abc to dq2.vb" as Connection7484
         connect From8 "abc to dq2.va" as Connection7485
         [
-            breakpoints = 7848, 9140; 7848, 9180
+            breakpoints = 6600, 9016; 6636, 9016; 6636, 9016; 6636, 9056
         ]
-        connect "abc to dq2.d_axis" Junction19 as Connection7486
-        connect Junction19 Goto7 as Connection7487
-        connect Id.in Junction19 as Connection7488
-        connect Goto8 Junction20 as Connection7489
-        connect Junction20 "abc to dq2.q_axis" as Connection7490
+        connect From38 Theta.in as Connection7737
+        connect From39 Vd.in as Connection7738
+        connect From40 Vq.in as Connection7739
+        connect "abc to dq2.q_axis" Goto8 as Connection7740
         [
-            breakpoints = 7976, 9232; 7976, 9204
+            breakpoints = 6764, 9080
         ]
-        connect Iq.in Junction20 as Connection7491
+        connect "abc to dq2.d_axis" Goto7 as Connection7741
         [
-            breakpoints = 7976, 9280; 7976, 9232
+            breakpoints = 6756, 9056
         ]
-        connect Limit7.out "Rate Transition20.in" as Connection7705
-        connect "Rate Transition20.out" Goto26 as Connection7706
-        connect "Rate Transition21.out" Goto27 as Connection7707
-        connect "Rate Transition22.out" Goto28 as Connection7708
-        connect Limit8.out "Rate Transition21.in" as Connection7709
-        connect Limit9.out "Rate Transition22.in" as Connection7710
-        connect Limit10.out "Rate Transition23.in" as Connection7711
-        connect "Rate Transition23.out" Goto29 as Connection7712
-        connect "Rate Transition24.out" Goto30 as Connection7713
-        connect "Rate Transition25.out" Goto31 as Connection7714
-        connect Limit11.out "Rate Transition24.in" as Connection7715
-        connect Limit12.out "Rate Transition25.in" as Connection7716
-        connect "C function1.s3" Limit9.in as Connection7717
-        connect "C function1.s4" Limit10.in as Connection7718
+        connect From41 Id.in as Connection7742
+        connect From42 Iq.in as Connection7743
+        connect Limit7.out "Rate Transition35.in" as Connection7705
+        connect Limit8.out "Rate Transition36.in" as Connection7709
+        connect Limit9.out "Rate Transition37.in" as Connection7710
+        connect Limit10.out "Rate Transition38.in" as Connection7711
+        connect Limit11.out "Rate Transition39.in" as Connection7715
+        connect Limit12.out "Rate Transition40.in" as Connection7716
+        connect "C function1.s3" Limit9.in as Connection7898
+        connect "C function1.s4" Limit10.in as Connection7899
         connect "C function1.s2" Limit8.in as Connection7719
         [
-            breakpoints = 8940, 9204
-        ]
-        connect "C function1.s5" Limit11.in as Connection7720
-        [
-            breakpoints = 8940, 9384
-        ]
-        connect "C function1.s1" Limit7.in as Connection7721
-        [
-            breakpoints = 8912, 9128
+            breakpoints = 9592, 8960
         ]
         connect "C function1.s6" Limit12.in as Connection7722
         [
-            breakpoints = 8916, 9444
+            breakpoints = 9568, 9200
         ]
+        connect Product2.in From44 as Connection7911
+        connect Product2.in1 From46 as Connection7912
+        connect Product1.in From45 as Connection7913
+        connect Product1.in1 From47 as Connection7914
+        connect Sum3.in Product2.out as Connection7915
+        connect Sum3.in1 Product1.out as Connection7916
+        connect Gain4.in Sum3.out as Connection7917
+        connect Product4.in From48 as Connection7919
+        connect Product4.in1 From50 as Connection7920
+        connect Product3.in From49 as Connection7921
+        connect Product3.in1 From51 as Connection7922
+        connect Sum4.in Product4.out as Connection7923
+        connect Sum4.in1 Product3.out as Connection7924
+        connect Gain5.in Sum4.out as Connection7925
+        connect Limit7.in "C function1.s1" as Connection7927
+        [
+            breakpoints = 9584, 8864; 9564, 8864; 9564, 8884
+        ]
+        connect "Rate Transition35.out" Junction83 as Connection7932
+        connect Junction83 Goto29 as Connection7933
+        connect S1.in Junction83 as Connection7934
+        connect "Rate Transition36.out" Junction84 as Connection7935
+        connect Junction84 Goto30 as Connection7936
+        connect S2.in Junction84 as Connection7937
+        connect "Rate Transition37.out" Junction85 as Connection7938
+        connect Junction85 Goto31 as Connection7939
+        connect S3.in Junction85 as Connection7940
+        connect "Rate Transition38.out" Junction86 as Connection7941
+        connect Junction86 Goto38 as Connection7942
+        connect S4.in Junction86 as Connection7943
+        connect "Rate Transition39.out" Junction87 as Connection7944
+        connect Junction87 Goto39 as Connection7945
+        connect S5.in Junction87 as Connection7946
+        connect "Rate Transition40.out" Junction88 as Connection7947
+        connect Junction88 Goto40 as Connection7948
+        connect S6.in Junction88 as Connection7949
+        connect goto53 Junction89 as Connection7950
+        connect Junction89 Gain4.out as Connection7951
+        connect ActivePower.in Junction89 as Connection7952
+        [
+            breakpoints = 7080, 9812
+        ]
+        connect goto54 Junction90 as Connection7953
+        connect Junction90 Gain5.out as Connection7954
+        connect ReactivePower.in Junction90 as Connection7955
+        [
+            breakpoints = 7116, 10080; 7100, 10080; 7100, 10080; 7076, 10080; 7076, 10080
+        ]
+        connect Gain3.in Junction95 as Connection8013
+        connect Junction95 "Rate Transition1.out" as Connection8014
+        [
+            breakpoints = 6960, 8804
+        ]
+        connect Gain2.in Junction95 as Connection8015
+        connect Integrator2.out Sum2.in2 as Connection8016
+        [
+            breakpoints = 7124, 8804
+        ]
+        connect From62 "Rate Transition41.in" as Connection8017
+        connect "Rate Transition41.out" "C function1.Vdc" as Connection8018
+        connect VDC.out Junction96 as Connection8019
+        connect Junction96 Goto19 as Connection8020
+        connect Vdc.in Junction96 as Connection8021
+        connect From58 "Rate Transition42.in" as Connection8022
+        connect "Rate Transition42.out" "C function1.Vd" as Connection8023
+        [
+            breakpoints = 9220, 8788; 9220, 8964
+        ]
+        connect From36 "Rate Transition43.in" as Connection8024
+        connect "Rate Transition43.out" "C function1.Vq" as Connection8025
+        [
+            breakpoints = 9192, 8848; 9192, 8980
+        ]
+        connect From43 "Rate Transition47.in" as Connection8032
+        connect "Rate Transition47.out" "C function1.Theta" as Connection8033
+        [
+            breakpoints = 9140, 9092; 9140, 9048
+        ]
+        connect From55 "Rate Transition48.in" as Connection8034
+        connect "Rate Transition48.out" "C function1.Ia" as Connection8035
+        [
+            breakpoints = 9168, 9152; 9168, 9064
+        ]
+        connect From56 "Rate Transition49.in" as Connection8036
+        connect "Rate Transition49.out" "C function1.Ib" as Connection8037
+        [
+            breakpoints = 9204, 9212; 9204, 9080
+        ]
+        connect From57 "Rate Transition50.in" as Connection8038
+        connect "Rate Transition50.out" "C function1.Ic" as Connection8039
+        [
+            breakpoints = 9224, 9272; 9224, 9096
+        ]
+        connect Is.n_node Junction81 as Connection8042
+        connect Goto41 Is.out as Connection8043
+        connect From63 "Rate Transition51.in" as Connection8044
+        connect "Rate Transition51.out" "C function1.Idc" as Connection8045
+        connect From65 Gain6.in as Connection8053
+        connect Is.p_node Is1.p_node as Connection8058
+        connect From59 "Rate Transition44.in" as Connection8060
+        connect "Rate Transition44.out" "C function1.refVdc" as Connection8061
+        [
+            breakpoints = 9164, 8908; 9164, 8996
+        ]
+        connect From60 "Rate Transition46.in" as Connection8066
+        connect "Rate Transition46.out" "C function1.refId" as Connection8067
+        [
+            breakpoints = 9140, 8972; 9140, 9012
+        ]
+        connect Constant5.out Junction99 as Connection8068
+        [
+            breakpoints = 8032, 9048
+        ]
+        connect Junction99 refIq.in as Connection8069
+        [
+            breakpoints = 8032, 9036
+        ]
+        connect goto57 Junction99 as Connection8070
+        connect From61 "Rate Transition54.in" as Connection8071
+        connect "Rate Transition54.out" "C function1.refIq" as Connection8072
+        connect goto56 Junction100 as Connection8086
+        [
+            breakpoints = 8112, 9132
+        ]
+        connect Junction100 refId.in as Connection8087
+        [
+            breakpoints = 8112, 9164
+        ]
+        connect Gain6.out Junction100 as Connection8088
+        connect Limit11.in "C function1.s5" as Connection8089
+        [
+            breakpoints = 9592, 9136; 9592, 9080
+        ]
+        connect Constant3.out Junction101 as Connection8091
+        [
+            breakpoints = 8040, 8936
+        ]
+        connect Junction101 goto55 as Connection8092
+        [
+            breakpoints = 8040, 8908
+        ]
+        connect refVdc.in Junction101 as Connection8093
+        connect "Unit Delay1.out" Junction102 as Connection8095
+        connect Junction102 Goto24 as Connection8096
+        [
+            breakpoints = 6776, 8948
+        ]
+        connect "abc to dq1.wt" Junction102 as Connection8097
+        connect "Rate Transition1.in" Junction103 as Connection8103
+        connect Junction103 "abc to dq1.q_axis" as Connection8104
+        connect Goto23 Junction103 as Connection8105
     }
 
     default {
@@ -1210,6 +2229,16 @@ model "Modelo_Projeto" {
             fb_out_type = "real"
         }
 
+        "core/Digital Probe" {
+            signal_access = "inherit"
+            override_signal_name = "False"
+            signal_name = ""
+            streaming_en = "False"
+            addr = "0"
+            streaming_er_idx = "0"
+            execution_rate = "inherit"
+        }
+
         "core/Gain" {
             gain = "1"
             multiplication = "Element-wise(K.*u)"
@@ -1254,6 +2283,17 @@ model "Modelo_Projeto" {
             streaming_en = "False"
             streaming_er_idx = "0"
             execution_rate = "inherit"
+        }
+
+        "core/Product" {
+            signs = "2"
+            execution_rate = "inherit"
+        }
+
+        "core/Scope" {
+            signals_data = "{}"
+            selected_signals = "[]"
+            user_range_data = "{}"
         }
 
         "core/Sum" {
